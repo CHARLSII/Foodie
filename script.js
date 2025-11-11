@@ -1,4 +1,6 @@
 async function fetchDishes() {
+  const container = document.getElementById("dish-card");
+  container.innerHTML = `<p class="loading">Loading<span class="dots"></span></p>`;
   try {
     const randomMeals = [];
     for (let i = 0; i < 16; i++) {
@@ -44,6 +46,9 @@ document.getElementById("search-button").addEventListener("click", async () => {
   const query = document.getElementById("search-input").value.trim();
   if (!query) return;
 
+  const container = document.getElementById("dish-card");
+  container.innerHTML = `<p class="loading">Loading<span class="dots"></span></p>`;
+
   const response = await fetch(
     `https://www.themealdb.com/api/json/v1/1/search.php?s=${query}`
   );
@@ -66,6 +71,15 @@ const navLinks = document.getElementById("nav-links");
 
 toggleButton.addEventListener("click", () => {
   navLinks.classList.toggle("active");
+});
+
+const searchInput = document.getElementById("search-input");
+const searchButton = document.getElementById("search-button");
+
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    searchButton.click();
+  }
 });
 
 window.addEventListener("DOMContentLoaded", fetchDishes);

@@ -265,13 +265,11 @@ nav h1 a:hover {
   transition: transform 0.3s, color 0.3s;
 }
 
-/* Add subtle hover effect to text */
 #about p:hover {
   color: #ad2810;
   transform: scale(1.02);
 }
 
-/* Add floating decorative shapes */
 #about::before,
 #about::after {
   content: "";
@@ -294,4 +292,75 @@ nav h1 a:hover {
   background-color: #d33c1c;
   bottom: -50px;
   right: -50px;
+}
+
+.loading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ad2810;
+  text-align: center;
+  margin: 40px 0;
+}
+
+.dots::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  margin-right: 0;
+  background-color: #ad2810;
+  border-radius: 50%;
+  animation: blink 1s infinite step-start;
+}
+
+.dots::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  background-color: #ad2810;
+  border-radius: 50%;
+  animation: blink 1s infinite step-start 0.33s;
+}
+
+.dots {
+  display: inline-block;
+  position: relative;
+}
+
+.dots::after,
+.dots::before {
+  position: relative;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+footer {
+  background-color: #ad2810; /* matches navbar for brand consistency */
+  color: #ffffff;
+  padding: 25px 20px;
+  text-align: center;
+  font-family: "Verdana", sans-serif;
+  font-size: 0.95rem;
+  border-top: 3px solid #d33c1c; /* subtle top border for separation */
+}
+
+footer p a {
+  color: #ffffff;
+  text-decoration: inherit;
+}
+
+footer p a:hover {
+  text-decoration: underline;
 }
