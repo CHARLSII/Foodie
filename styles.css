@@ -1,0 +1,297 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  justify-content: center;
+  align-items: center;
+}
+
+main {
+  padding-top: 120px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ad2810;
+  font-family: "Verdana", sans-serif;
+  width: 100%;
+  height: 80px;
+  box-sizing: border-box;
+  position: fixed;
+  color: white;
+  z-index: 1000;
+}
+
+.navlinks {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  width: 30%;
+}
+
+.navlinks li {
+  list-style: none;
+  cursor: pointer;
+}
+
+.navlinks a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+nav h1 {
+  margin-left: 15%;
+  margin-right: 50%;
+  font-style: italic;
+  cursor: pointer;
+  text-decoration: inherit;
+}
+
+nav h1 a {
+  color: white;
+  text-decoration: none;
+}
+nav h1 a:hover {
+  text-decoration: underline;
+}
+
+.nav-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .navlinks {
+    display: none;
+    flex-direction: column;
+    background-color: #ad2810;
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 200px;
+    padding: 10px 0;
+    border-radius: 0 0 0 10px;
+  }
+
+  .navlinks li {
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  .nav-toggle {
+    display: block;
+    position: absolute;
+    top: 25px;
+    right: 20px;
+  }
+
+  .navlinks.active {
+    display: flex;
+  }
+}
+
+.searchbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  width: 80%;
+  max-width: 600px;
+  gap: 10px;
+}
+
+#search-input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid #ad2810;
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+#search-input:focus {
+  border-color: #d33c1c;
+  box-shadow: 0 0 5px rgba(173, 40, 16, 0.5);
+}
+
+#search-button {
+  padding: 10px 20px;
+  background-color: #ad2810;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#search-button:hover {
+  background-color: #eb320d;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#search-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  flex: 1 1 300px;
+  max-width: 400px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card a {
+  display: block;
+}
+
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card a:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+.card-body {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 0.75rem;
+  background: rgba(0, 0, 0, 0.4); /* Transparent overlay */
+  text-align: center;
+}
+
+.card-text {
+  color: white;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.card-img-top {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.dishcard {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 200px;
+  }
+  .card-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dishcard {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    width: 90%;
+    max-width: none;
+  }
+}
+
+#about {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffe5e0, #fff9f7);
+  position: relative;
+  overflow: hidden;
+}
+
+#about h2 {
+  font-size: 2.5rem;
+  color: #ad2810;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+#about h2::after {
+  content: "";
+  display: block;
+  width: 50%;
+  height: 4px;
+  background-color: #ad2810;
+  margin: 10px auto 0 auto;
+  border-radius: 2px;
+}
+
+#about p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #333;
+  transition: transform 0.3s, color 0.3s;
+}
+
+/* Add subtle hover effect to text */
+#about p:hover {
+  color: #ad2810;
+  transform: scale(1.02);
+}
+
+/* Add floating decorative shapes */
+#about::before,
+#about::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+#about::before {
+  width: 200px;
+  height: 200px;
+  background-color: #ad2810;
+  top: -50px;
+  left: -50px;
+}
+
+#about::after {
+  width: 150px;
+  height: 150px;
+  background-color: #d33c1c;
+  bottom: -50px;
+  right: -50px;
+}
